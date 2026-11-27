@@ -1,0 +1,15 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: lubelogger
+  namespace: argocd
+spec:
+  destination:
+    namespace: lubelogger
+    server: https://kubernetes.default.svc
+  project: calfolguera
+  source:
+    path: .
+    repoURL: https://github.com/hfolguera/kubernetes-lubelogger.git
+    targetRevision: HEAD
+  syncPolicy: {}
