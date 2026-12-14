@@ -32235,6 +32235,22 @@ spec:
               optional: true
         image: ghcr.io/dexidp/dex:v2.45.1
         imagePullPolicy: Always
+        livenessProbe:
+          failureThreshold: 3
+          httpGet:
+            path: /api/dex/.well-known/openid-configuration
+            port: 5556
+            scheme: HTTPS
+          periodSeconds: 10
+          timeoutSeconds: 3
+        readinessProbe:
+          failureThreshold: 2
+          httpGet:
+            path: /api/dex/.well-known/openid-configuration
+            port: 5556
+            scheme: HTTPS
+          periodSeconds: 5
+          timeoutSeconds: 3
         name: dex
         ports:
         - containerPort: 5556
